@@ -1,7 +1,7 @@
-# Lapis Lydius
+# ![Lapis Lydius. All that glitters.](.github/assets/banner.svg)
 
 *Lapis Lydius*, "the Lydian stone": a touchstone, the dark stone on which gold was rubbed
-to see whether it was gold. All that *glitters*.
+to see whether it was gold.
 
 An agent can keep every rule and still not do its job. Lapis looks at the files that an
 agent left and says, in plain code, whether the job was done. What the agent says about
