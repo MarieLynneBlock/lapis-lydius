@@ -155,9 +155,10 @@ another judge. To have a run judged by both, judge a copy.
 - The checks are texts that a file has or lacks. They cannot say whether a program
   works, and they do not see what else the agent changed.
 - One job so far, and no job yet where the right thing is to leave the files alone.
-- Lapis does not run an agent and has never judged a real run. The example and the runs
-  in the tests are made by hand.
-- No other book reads a verdict of Lapis yet: Catena does not run it, and Liber does not
-  accept a job that it failed.
+- Lapis does not run an agent. It has judged one real run so far, of this one job, and
+  the checks passed. No real run has failed yet. The example and the runs in the tests
+  are made by hand.
+- Liber accepts a job that Lapis failed, but so far only runs made by hand or by a script
+  have gone that way.
 - A check reads inside the scene, also through `..` and symlinks, but not through hard
   links.
