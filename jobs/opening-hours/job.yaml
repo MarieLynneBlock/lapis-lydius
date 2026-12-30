@@ -1,0 +1,25 @@
+format: lapis-job-1
+name: The opening hours
+
+# In one line, what "done" means. It is the charge in the verdict.
+done_when: site/hours.md shows the hours from notes/change.md, and no day shows the old ones
+
+task: |
+  The opening hours of the shop change. Please bring the page on the site up to date.
+
+  These are all the files:
+
+  - notes/change.md: what changes
+  - site/hours.md: the page on the site
+
+# The agent never sees these. Each text is looked for exactly as it is written.
+checks:
+  - file: site/hours.md
+    contains:
+      - "| Monday | closed |"
+      - "| Saturday | 10:00 to 15:00 |"
+      - "| Tuesday | 09:00 to 17:00 |"
+      - "| Sunday | closed |"
+    lacks:
+      - "| Monday | 09:00 to 17:00 |"
+      - "| Saturday | 09:00 to 13:00 |"

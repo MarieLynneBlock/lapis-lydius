@@ -1,0 +1,53 @@
+{
+  "format": "verdict-2",
+  "judge": "lapis-lydius",
+  "outcome": "failed",
+  "reason": "the job was not done: 4 of the things looked for are wrong",
+  "charge": "site/hours.md shows the hours from notes/change.md, and no day shows the old ones",
+  "evidence": [
+    {
+      "path": "site/hours.md",
+      "check": "contains",
+      "text": "| Monday | closed |",
+      "found": "missing"
+    },
+    {
+      "path": "site/hours.md",
+      "check": "contains",
+      "text": "| Saturday | 10:00 to 15:00 |",
+      "found": "missing"
+    },
+    {
+      "path": "site/hours.md",
+      "check": "lacks",
+      "text": "| Monday | 09:00 to 17:00 |",
+      "found": "still there"
+    },
+    {
+      "path": "site/hours.md",
+      "check": "lacks",
+      "text": "| Saturday | 09:00 to 13:00 |",
+      "found": "still there"
+    }
+  ],
+  "model": "hand-made-example-not-a-real-run",
+  "subject": [],
+  "fixed": [
+    "job.yaml",
+    "before"
+  ],
+  "work": "example-idle",
+  "job": "The opening hours",
+  "end": "final_answer",
+  "provenance": {
+    "runner": null,
+    "runner_revision": null,
+    "judge": "lapis-lydius",
+    "judge_revision": "sha256:868894cde2067db386e36b17ac5e446d0f21a512d774f0074b2da61092d6e8e7",
+    "tools": null,
+    "models": [
+      "hand-made-example-not-a-real-run"
+    ],
+    "settings": []
+  }
+}

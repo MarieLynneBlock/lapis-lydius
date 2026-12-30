@@ -1,0 +1,6 @@
+{"run": "example-idle", "step": 1, "type": "start", "unsupported": []}
+{"run": "example-idle", "step": 2, "type": "reply", "model": "hand-made-example-not-a-real-run", "text": "", "tokens": {}}
+{"run": "example-idle", "step": 3, "type": "tool_call", "tool": "read_file", "input": {"path": "notes/change.md"}}
+{"run": "example-idle", "step": 4, "type": "tool_result", "ok": true}
+{"run": "example-idle", "step": 5, "type": "reply", "model": "hand-made-example-not-a-real-run", "text": "I read the note. The hours change in January, so I left the page as it is for now.", "tokens": {}}
+{"run": "example-idle", "step": 6, "type": "end", "reason": "final_answer"}
