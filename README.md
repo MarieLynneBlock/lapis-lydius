@@ -101,7 +101,7 @@ place of the trial:
 | `before/` | The scene as it was |
 | `after/` | The scene as the agent left it. The agent works here only |
 | `<name>.jsonl` | The log of the loop: exactly one |
-| `agent.md` | Optional: the agent that did the work |
+| `agent.md` | The agent that did the work. You put it there: `prepare` does not. Without it, `judge` refuses the run, because a fix could not be told from the agent that failed |
 | `verdict.json` | The verdict, written by `judge` |
 
 Keep real runs outside this repository, in `~/.bibliotheca/lapis/runs`: they hold
@@ -140,7 +140,7 @@ books read:
 | `charge` | The `done_when` of the job |
 | `evidence` | For `failed`, one item for each thing that is wrong, with `path`, `check`, `text` and `found`. Empty otherwise |
 | `model` | The last model that replied, or null |
-| `subject` | `agent.md` if the run has one, otherwise nothing |
+| `subject` | `agent.md` |
 | `fixed` | `job.yaml` and `before` |
 | `work` | The `run` from the log, or null. Lapis never makes an id |
 

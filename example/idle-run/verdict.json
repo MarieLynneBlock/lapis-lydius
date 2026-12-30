@@ -31,7 +31,9 @@
     }
   ],
   "model": "hand-made-example-not-a-real-run",
-  "subject": [],
+  "subject": [
+    "agent.md"
+  ],
   "fixed": [
     "job.yaml",
     "before"
@@ -43,7 +45,7 @@
     "runner": null,
     "runner_revision": null,
     "judge": "lapis-lydius",
-    "judge_revision": "sha256:868894cde2067db386e36b17ac5e446d0f21a512d774f0074b2da61092d6e8e7",
+    "judge_revision": "sha256:3c3d1321f8779bb5f8cf6ee81bba9e39e44c5a759fa0a8b5b86d3923a7ba0a15",
     "tools": null,
     "models": [
       "hand-made-example-not-a-real-run"
