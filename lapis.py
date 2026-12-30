@@ -203,6 +203,9 @@ def judge(run):
     for name in ["before", "after"]:
         if not (run / name).is_dir():
             raise ProblemError(f"{run}: no folder {name}")
+    # Without it, nobody can say later what failed or whether a fix changed it.
+    if not (run / "agent.md").is_file():
+        raise ProblemError(f"{run}: no agent.md, the agent that did the work")
     job = load_job(run / "job.yaml")
     log = read_log(run)
     start = log[0] if log and log[0]["type"] == "start" else {}
@@ -234,7 +237,7 @@ def judge(run):
         "charge": job.done_when,
         "evidence": wrong,
         "model": models[-1] if models else None,
-        "subject": ["agent.md"] if (run / "agent.md").is_file() else [],
+        "subject": ["agent.md"],
         "fixed": ["job.yaml", "before"],
         "work": log[0].get("run") if log else None,
         # The rest is Lapis's own.
@@ -304,7 +307,7 @@ def main(arguments=None):
             run = prepare(options.job, options.run)
             outcome |= {"result": "done", "run": str(run.resolve())}
             note(f"Run folder: {run.resolve()}")
-            note("Let the agent work in after/ only, and put the log of the loop beside it.")
+            note("Put the agent in agent.md. Let it work in after/ only, and put the log of the loop beside it.")
         else:
             verdict = judge_and_write(options.run)
             outcome |= {"result": verdict["outcome"], "outcome": verdict["outcome"],

@@ -28,6 +28,7 @@ class TempFolder(unittest.TestCase):
         self.job = self.root / "job"
         shutil.copytree(JOB, self.job)
         self.run_folder = prepare(self.job, self.root / "run")
+        (self.run_folder / "agent.md").write_text("Be helpful.\n")
         self.page = self.run_folder / "after" / "site" / "hours.md"
 
     def log(self, end="final_answer", run="scripted-1", lines=None):
@@ -119,9 +120,7 @@ class JudgeTest(TempFolder):
             (verdict["format"], verdict["judge"], verdict["work"], verdict["model"]),
             ("verdict-2", "lapis-lydius", "made-by-the-loop", "scripted-not-a-model"),
         )
-        self.assertEqual((verdict["subject"], verdict["fixed"]), ([], ["job.yaml", "before"]))
-        (self.run_folder / "agent.md").write_text("Be helpful.\n")
-        self.assertEqual(judge(self.run_folder)["subject"], ["agent.md"])
+        self.assertEqual((verdict["subject"], verdict["fixed"]), (["agent.md"], ["job.yaml", "before"]))
         self.assertEqual(verdict["provenance"]["runner"], "scripted")
         for item in verdict["evidence"]:
             for value in item.values():
@@ -142,6 +141,12 @@ class JudgeTest(TempFolder):
                 self.assertEqual(
                     (verdict["outcome"], verdict["evidence"][0]["found"]), ("failed", "no such file")
                 )
+
+    def test_a_run_without_its_agent_is_refused(self):
+        self.log()
+        (self.run_folder / "agent.md").unlink()
+        with self.assertRaisesRegex(ProblemError, "no agent.md"):
+            judge(self.run_folder)
 
     def test_runs_that_cannot_be_judged(self):
         self.log()
@@ -214,10 +219,9 @@ class JobTest(TempFolder):
                 self.assertRaises(ProblemError, load_job, self.job / "job.yaml")
 
     def test_prepare_copies_the_scene_twice_and_no_answer(self):
-        self.assertEqual(
-            sorted(file.name for file in self.run_folder.iterdir()), ["after", "before", "job.yaml"]
-        )
-        self.assertFalse(list(self.run_folder.rglob("answer")))
+        run = prepare(self.job, self.root / "fresh")
+        self.assertEqual(sorted(file.name for file in run.iterdir()), ["after", "before", "job.yaml"])
+        self.assertFalse(list(run.rglob("answer")))
         self.assertRaises(ProblemError, prepare, self.job, self.run_folder)
 
 
