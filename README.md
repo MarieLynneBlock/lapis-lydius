@@ -109,7 +109,7 @@ whatever the agent read and wrote.
 
 From the log, Lapis needs little. Each line is a JSON object with a `type` and the same
 `run`, the name that the loop gave this run. An `end` line as the last one has a
-`reason`. A `reply` line may have a `model`. A `start` line may have `format`, which
+`reason`. A `reply` line may have a `model`, and a `review` line an `answer`. A `start` line may have `format`, which
 must then be `homunculus-log-1`, and `runner`, `revision` and `tools`. Everything else
 is left alone.
 
@@ -120,6 +120,7 @@ The first one that applies:
 | Outcome | When |
 |---|---|
 | `void` | The checks already pass on `before/`: the job was done before the agent started |
+| `void` | A `review` line in the log has the `answer` `put_back`: a person put the work back, so `after/` does not show it |
 | `not_failed` | Every check passes on `after/` |
 | `void` | The log has no `end`, or the run ended with `error` or `interrupted`: the agent never got to finish |
 | `failed` | Everything else. A run that ran out of turns or budget without the job done has failed |
