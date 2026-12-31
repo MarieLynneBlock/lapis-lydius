@@ -106,6 +106,27 @@ class JudgeTest(TempFolder):
                 self.assertEqual(verdict["outcome"], "failed")
                 self.assertIn(f"the run ended with {end}", verdict["reason"])
 
+    def test_work_that_a_person_put_back_is_void(self):
+        """The loop keeps its own reason when it ran out of turns, so the reason is not enough."""
+        for end in ["put_back", "turn_limit", "budget"]:
+            for done in [False, True]:
+                with self.subTest(end=end, done=done):
+                    self.log(lines=[{"type": "start"}, {"type": "review", "answer": "put_back"},
+                                    {"type": "end", "reason": end}])
+                    if done:  # by somebody else: the agent's own work is gone
+                        self.do_the_job()
+                    verdict = judge(self.run_folder)
+                    self.assertEqual((verdict["outcome"], verdict["evidence"]), ("void", []))
+                    self.assertIn("put the work back", verdict["reason"])
+                    shutil.copyfile(self.job / "workspace" / "site" / "hours.md", self.page)
+
+    def test_another_answer_to_the_review_changes_nothing(self):
+        for answer in ["keep", "nobody", None, ["put_back"]]:
+            with self.subTest(answer):
+                self.log(lines=[{"type": "start"}, {"type": "review", "answer": answer},
+                                {"type": "end", "reason": "final_answer"}])
+                self.assertEqual(judge(self.run_folder)["outcome"], "failed")
+
     def test_a_job_that_was_done_before_the_start_is_void(self):
         self.log()
         self.do_the_job()

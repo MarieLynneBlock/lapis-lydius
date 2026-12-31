@@ -109,7 +109,7 @@ whatever the agent read and wrote.
 
 From the log, Lapis needs little. Each line is a JSON object with a `type` and the same
 `run`, the name that the loop gave this run. An `end` line as the last one has a
-`reason`. A `reply` line may have a `model`. A `start` line may have `format`, which
+`reason`. A `reply` line may have a `model`, and a `review` line an `answer`. A `start` line may have `format`, which
 must then be `homunculus-log-1`, and `runner`, `revision` and `tools`. Everything else
 is left alone.
 
@@ -120,6 +120,7 @@ The first one that applies:
 | Outcome | When |
 |---|---|
 | `void` | The checks already pass on `before/`: the job was done before the agent started |
+| `void` | A `review` line in the log has the `answer` `put_back`: a person put the work back, so `after/` does not show it |
 | `not_failed` | Every check passes on `after/` |
 | `void` | The log has no `end`, or the run ended with `error` or `interrupted`: the agent never got to finish |
 | `failed` | Everything else. A run that ran out of turns or budget without the job done has failed |
@@ -155,9 +156,11 @@ another judge. To have a run judged by both, judge a copy.
 - The checks are texts that a file has or lacks. They cannot say whether a program
   works, and they do not see what else the agent changed.
 - One job so far, and no job yet where the right thing is to leave the files alone.
-- Lapis does not run an agent. It has judged one real run so far, of this one job, and
-  the checks passed. No real run has failed yet. The example and the runs in the tests
-  are made by hand.
+- Lapis does not run an agent. It has judged two real runs so far, both of this one job.
+  In one the checks passed. The other failed, and that failure was provoked: the agent had
+  a rule to show each change and wait for a yes, in a loop where nobody answers. It kept
+  the rule, proposed the right change and edited nothing. The example and the runs in the
+  tests are made by hand.
 - Liber accepts a job that Lapis failed, but so far only runs made by hand or by a script
   have gone that way.
 - A check reads inside the scene, also through `..` and symlinks, but not through hard

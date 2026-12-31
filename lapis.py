@@ -217,6 +217,8 @@ def judge(run):
     wrong = run_checks(job, run / "after")
     if not run_checks(job, run / "before"):
         outcome, reason, wrong = "void", "the job was done before the agent started", []
+    elif any(line["type"] == "review" and line.get("answer") == "put_back" for line in log):
+        outcome, reason, wrong = "void", "a person put the work back, so it cannot be judged", []
     elif not wrong:
         outcome, reason = "not_failed", "every check passed on the files that the agent left"
     elif end is None or end in NO_FAIR_END:
